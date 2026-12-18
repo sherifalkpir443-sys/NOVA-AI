@@ -1,58 +1,15 @@
-# MEMORI AI
+# Emergency Connect
 
-تطبيق أندرويد باسم MEMORI AI بواجهة متعددة اللغات. تتبع الواجهة لغة الجهاز تلقائيًا، ويمكن تغيير لغة التطبيق بشكل مستقل من إعدادات التطبيقات على Android 13 فأحدث. اللغات المضمنة: العربية والإنجليزية والإسبانية والفرنسية والألمانية والإيطالية والبرتغالية والروسية والصينية واليابانية والكورية والهندية والتركية والإندونيسية والأردية. لا تتضمن حزمة اللغات اللغة العبرية.
+Android application for nearby direct voice communication over Wi-Fi Direct.
 
-## المتطلبات
-- Android Studio حديث
+## Build
+- Android Gradle Plugin 8.7.3
+- Gradle 8.9
 - JDK 17
-- Android SDK Platform 35
-- Gradle 8.7
+- Android SDK 35
+- Open this repository root in Android Studio and run :app:assembleDebug.
 
-## البناء محليًا
-1. افتح المستودع في Android Studio.
-2. انتظر مزامنة Gradle وتنزيل Android SDK المطلوب.
-3. شغّل المهمة `:app:assembleDebug`.
-4. ملف APK الناتج: `app/build/outputs/apk/debug/app-debug.apk`.
+APK output: app/build/outputs/apk/debug/app-debug.apk
 
-## البناء التلقائي
-كل دفع إلى فرع `main` أو تشغيل يدوي لسير العمل يبني نسخة Debug APK. بعد نجاح التشغيل، نزّل العنصر `MEMORI-AI-debug-apk` من صفحة Actions.
-
-## توصيل محرك الذكاء الاصطناعي
-المحادثة الحقيقية تتطلب خادمًا وسيطًا تملكه وتتحكم فيه؛ لا تضع مفاتيح مزود الذكاء الاصطناعي داخل APK أو GitHub. من داخل التطبيق افتح **Settings** وأدخل عنوان الخادم HTTPS. يرسل التطبيق:
-- `POST /chat`
-- `Content-Type: application/json`
-- جسم الطلب: `{"message":"...","language":"en-US"}`
-- الاستجابة المتوقعة: `{"reply":"..."}`
-
-يجب على الخادم التحقق من المستخدم، وإدارة مفتاح مزود النموذج سرًا على الخادم، ووضع حدود للطلبات، وعدم تسجيل البيانات الحساسة. التطبيق لا يدّعي وجود ذكاء اصطناعي عند عدم ضبط الخادم، ويعرض رسالة واضحة بدل ردود تجريبية.
-
-## الوظائف وحدود أندرويد
-- إدخال الكلام يستخدم خدمة التعرف على الكلام المتاحة على الجهاز، ويتطلب إذن الميكروفون عند الاستخدام.
-- قراءة الردود صوتيًا تستخدم Android TextToSpeech إذا كانت بيانات اللغة متاحة على الجهاز.
-- عنوان الخادم يُحفظ محليًا في إعدادات التطبيق، ويُقبل HTTPS فقط.
-- لا يستطيع تطبيق أندرويد عادي قراءة كل بيانات الهاتف أو التحكم الكامل فيه. كل وظيفة إضافية تحتاج صلاحيات Android المناسبة وموافقة المستخدم، وبعض الوظائف محظورة أو مقيدة بالنظام.
-- لم يتم توصيل خادم AI خارجي أو اختبار التوافق مع مزود محدد لعدم وجود عنوان خادم وبيانات اعتماد مقدمة للمشروع.
-
-## إعدادات المشروع
-- اسم التطبيق: MEMORI AI
-- Application ID: `com.memori.ai`
-- Minimum SDK: 26
-- Target / Compile SDK: 35
-- Java: 17
-
-تغيير الاسم تقني داخل المشروع فقط، ولا يعني تسجيله كعلامة تجارية أو التحقق القانوني من توفره.
-
-## خادم MEMORI AI الجاهز للنشر
-
-أُضيف مجلد `server/` كخادم وسيط متوافق مع واجهة OpenAI Chat Completions، مع نقطة فحص `GET /health` ونقطة المحادثة `POST /chat`. ملف `render.yaml` يجهّز إعداد النشر على Render.
-
-### إعداد الاستضافة
-1. افتح مستودع المشروع في حساب استضافة يدعم Python وخدمة ويب، أو استخدم Render Blueprint لقراءة `render.yaml`.
-2. اضبط متغيرات البيئة على الخادم فقط:
-   - `MODEL_BASE_URL`: عنوان واجهة المزود وينتهي عادةً بـ `/v1`.
-   - `MODEL_NAME`: اسم النموذج المتاح في حساب المزود.
-   - `MODEL_API_KEY`: مفتاح المزود السري.
-3. بعد النشر، اختبر `https://YOUR-SERVICE/health` ويجب أن يرجع `status: ok`.
-4. أدخل عنوان الخدمة الأساسي HTTPS في إعدادات التطبيق؛ التطبيق يضيف المسار `/chat` عند إرسال الرسائل.
-
-**مهم:** ملفات الخادم جاهزة في المستودع، لكن الخادم لم يُنشر بعد ولم يتم تفعيل مزود نموذج. النشر يتطلب حساب استضافة ومفتاح API صالحًا؛ لا تضع المفتاح في التطبيق أو المستودع. الخطة المجانية لدى بعض خدمات الاستضافة قد تتوقف مؤقتًا أو تفرض حدود استخدام، كما أن مزود النموذج قد يفرض حدودًا أو رسومًا.
+## Scope and limitations
+This is a nearby-device prototype. Both phones must support Wi-Fi Direct and be within direct wireless range. It does not connect to public emergency dispatch centers, remote phones, or a national emergency-services network. Those require an authorized provider network and its technical interface. Audio calling must be field-tested on the actual target devices before operational use.
