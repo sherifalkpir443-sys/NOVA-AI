@@ -1,0 +1,1 @@
+Native Android app build trigger. The APK is produced by GitHub Actions.
