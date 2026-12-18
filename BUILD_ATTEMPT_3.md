@@ -1,0 +1,1 @@
+Retry after correcting invalid legacy Android vector resource.
